@@ -1,0 +1,19 @@
+<header>
+  <nav class="navbar">
+    <a href="https://sursoft.org/" class="a-logo" surRipple target="_blank">
+      <img class="logo" src="logonegro.png" alt="logo" />
+      <span class="name d-md-flex">Sursoft</span>
+    </a>
+    <div class="title">
+      Mercado Pago | Payments sandbox
+    </div>
+    <div class="d-flex gap-1 items">
+      <span class="d-md-flex"></span>
+      <a class="link" [routerLink]="['/home']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <img src="shopping_cart.svg" class="cart_img" alt="cart icon">
+        cart
+      </a>
+    </div>
+  </nav>
+</header>
+<router-outlet />

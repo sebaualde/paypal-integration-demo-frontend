@@ -1,0 +1,1 @@
+import{Aa as i,Fa as p,sa as a,za as o}from"./chunk-LL4EZPVS.js";var t=class n{static \u0275fac=function(e){return new(e||n)};static \u0275cmp=a({type:n,selectors:[["app-failure"]],decls:2,vars:0,template:function(e,l){e&1&&(o(0,"p"),p(1,"failure works!"),i())},encapsulation:2})};export{t as default};

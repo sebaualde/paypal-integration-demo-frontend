@@ -1,0 +1,241 @@
+/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Calibri, Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+/* paleta de colores */
+:root {
+  --transparent-bg-btn: #6a6a6a17;
+  --transparent-bg-btn-hover: rgba(0, 0, 0, 0.08);
+  --primary-bg-btn: rgb(0, 56, 106);
+  --primary-bg-btn-hover: rgb(0, 38, 70);
+  --success-bg-btn: green;
+  --success-bg-btn-hover: rgb(4, 112, 4);
+  --danger-bg-btn: red;
+  --danger-bg-btn-hover: rgb(151, 6, 6);
+  --warning-bg-btn: orange;
+  --warning-bg-btn-hover: rgb(233, 153, 4);
+  --disable-bg-btn: #c4c1c1;
+  --disable-text-btn: #9d9a9a;
+  --transparent-text-btn: black;
+  --primary-text-btn: white;
+  --success-text-btn: white;
+  --danger-text-btn: white;
+  --warning-text-btn: white;
+  --input-border-color: #001b3740;
+  --input-border-color-focus: #303f9f;
+  --input-label-color: #757575;
+  --input-label-bg: white;
+  --input-placeholder-color: #757575;
+}
+
+.dark-theme {
+  --transparent-bg-btn: transparent;
+  --transparent-bg-btn-hover: rgb(199, 198, 198);
+  --primary-bg-btn: rgb(4, 4, 224);
+  --primary-bg-btn-hover: rgb(6, 6, 155);
+  --success-bg-btn: green;
+  --success-bg-btn-hover: rgb(4, 112, 4);
+  --danger-bg-btn: red;
+  --danger-bg-btn-hover: rgb(151, 6, 6);
+  --warning-bg-btn: orange;
+  --warning-bg-btn-hover: rgb(233, 153, 4);
+  --transparent-text-btn: black;
+  --primary-text-btn: white;
+  --success-text-btn: white;
+  --danger-text-btn: white;
+  --warning-text-btn: white;
+}
+
+//#region botones
+
+.btn {
+  color: var(--transparent-text-btn);
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s;
+  width: fit-content;
+  text-decoration: none;
+  background-color: var(--transparent-bg-btn);
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  &:hover {
+    background-color: var(--transparent-bg-btn-hover);
+  }
+
+  &:disabled,
+  &:disabled:hover {
+    background-color: var(--disable-bg-btn);
+    color: var(--disable-text-btn);
+    cursor: unset;
+  }
+
+}
+
+.hr {
+  width: 100%;
+  height: 1px;
+  background-color: #00000021;
+  margin: 1rem 0;
+}
+
+.btn-pill {
+  border-radius: 50px;
+  padding: 0 20px;
+}
+
+.btn-success {
+  background-color: var(--success-bg-btn);
+  color: var(--success-text-btn);
+
+  &:hover {
+    background-color: var(--success-bg-btn-hover);
+  }
+}
+
+.btn-danger {
+  background-color: var(--danger-bg-btn);
+  color: var(--danger-text-btn);
+
+  &:hover {
+    background-color: var(--danger-bg-btn-hover);
+  }
+}
+
+.btn-primary {
+  background-color: var(--primary-bg-btn);
+  color: var(--primary-text-btn);
+
+  &:hover {
+    background-color: var(--primary-bg-btn-hover);
+  }
+}
+
+.btn-warning {
+  background-color: var(--warning-bg-btn);
+  color: var(--warning-text-btn);
+
+  &:hover {
+    background-color: var(--warning-bg-btn-hover);
+  }
+}
+
+//endregion
+
+.d-flex {
+  display: flex;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gap-1 {
+  gap: 0.5rem;
+}
+
+.gap-2 {
+  gap: 1rem;
+}
+
+.gap-3 {
+  gap: 1.5rem;
+}
+
+.form-field {
+  position: relative;
+
+  input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--input-border-color);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s, padding-top 0.3s;
+    //background: none;
+    font-size: 1rem;
+
+    &:hover {
+      border-color: var(--input-border-color-focus);
+    }
+
+    &:focus {
+      border-color: var(--input-border-color-focus);
+    }
+
+    &:focus+label,
+    &:not(:placeholder-shown)+label {
+      top: -1px;
+      left: 9px;
+      font-size: 12px;
+      color: var(--input-label-color);
+    }
+
+    &::placeholder {
+      color: transparent;
+      transition: color 0.4s;
+    }
+
+    &:focus::placeholder {
+      color: var(--input-placeholder-color);
+    }
+  }
+
+  label {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    background: var(--input-label-bg);
+    padding: 0 5px;
+    font-size: 1rem;
+    color: var(--input-label-color);
+    pointer-events: none;
+    transition: 0.3s;
+    border-radius: 4px;
+  }
+}
+
+//animations
+
+.fadeIn {
+  animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.no-select {
+  -webkit-user-select: none;
+  /* Chrome, Safari, Opera */
+  -moz-user-select: none;
+  /* Firefox */
+  -ms-user-select: none;
+  /* Internet Explorer/Edge */
+  user-select: none;
+  /* Non-prefixed version, currently*/
+}

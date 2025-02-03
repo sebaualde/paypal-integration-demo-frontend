@@ -1,0 +1,82 @@
+<div class="page fadeIn">
+  @if(isLoading()){
+  <sursoft-loader />
+  }@else {
+  <div class="home-container fadeIn">
+
+    <div class="header" [class.finalize]="showPayButton()">
+      <img src="shopping_cart.svg" class="cart_img" alt="cart icon">
+      <h1>Carrito de compras</h1>
+      <img src="shopping_cart.svg" class="cart_img rotate-y" alt="cart icon">
+    </div>
+
+    <div class="body">
+
+      <!-- carrito de compras -->
+      @if(isReLoading()){
+      <div class="loader-container fadeIn">
+        <div id="loader" class="loader"></div>
+      </div>
+      }
+      @else {
+
+      <div class="cart-container fadeIn">
+        <table class="table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Producto</th>
+              <th>Precio/u</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(product of cart(); track product.id){
+            <tr>
+              <td><img [src]="product.pictureUrl" [alt]="product.title"></td>
+              <td>{{ product.title }}</td>
+              <td>{{ product.unitPrice| currency }} <span class="quantity">x {{ product.quantity
+                  }}</span></td>
+              <td class="subtotal ">{{product.quantity * product.unitPrice | currency}}</td>
+            </tr>
+            }
+            <tr class="total">
+              <td class="text-end" colspan="3">Total</td>
+              <td>{{ total() | currency }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- checkout -->
+      @if(creatingPaymentBtn()){
+      <div class="loader-container">
+        <div id="loader" class="loader"></div>
+      </div>
+      }
+
+      @if(showPayButton()){
+      <div id="checkout_container">
+        <div id="wallet_container"></div>
+      </div>
+      }@else {
+      <div class="checkout-container">
+        <a (click)="reloadCart()" class=" btn reload-btn btn-pill no-select" surRipple>
+          <img src="refresh.svg" class="reload-img" alt="cart icon">
+          Recargar
+        </a>
+
+        <button (click)="generatePaymentBtn()" class="btn btn-pill btn-primary checkout no-select" surRipple>Finalizar
+          compra
+        </button>
+      </div>
+      }
+
+      }
+
+
+    </div>
+  </div>
+  }
+
+</div>
