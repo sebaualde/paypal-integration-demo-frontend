@@ -2,7 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.development';
 import { Observable } from 'rxjs';
-import { Product } from '../Interfaces/MercadoPago.interfaces';
+import { Product } from '../Interfaces/Product.interface';
+import { PaypalPaymentLink } from '../Interfaces/PaypalPaymentLink.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -12,10 +13,10 @@ export class OrdersService {
 
   private API_URL = `${environment.apiUrl}`;
 
-  public createPaymentPreference(productIds: string[]): Observable<string> {
-    return this.http.post<string>(
-      `${this.API_URL}/CreatePreference`,
-      productIds
+  public createPaymentLink(): Observable<PaypalPaymentLink> {
+    return this.http.post<PaypalPaymentLink>(
+      `${this.API_URL}/createPaymentLink`,
+      {}
     );
   }
 

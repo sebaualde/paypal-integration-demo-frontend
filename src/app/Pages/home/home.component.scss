@@ -193,6 +193,50 @@ img {
   padding: 1rem;
 }
 
+.paypal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.btn-paypal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffc439;
+  border: none;
+  border-radius: 50px;
+  color: #111;
+  padding: 8px 40px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  width: fit-content
+}
+
+.btn-paypal:hover {
+  background-color: #ffb830;
+  text-decoration: none;
+  color: #111;
+  cursor: pointer;
+}
+
+.paypal-text {
+  font-size: 22px;
+}
+
+.paypal-subtext {
+  font-size: 14px;
+  color: grey;
+}
+
+.paypal-img {
+  height: 41px;
+  margin-right: 10px;
+  width: auto;
+}
+
 .loader {
   border: 8px solid #f3f3f3;
   border-top: 8px solid #3498db;
@@ -202,6 +246,7 @@ img {
   animation: spin 2s linear infinite;
   transform: translate(-50%, -50%);
 }
+
 
 @keyframes spin {
   0% {
